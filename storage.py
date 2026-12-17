@@ -3,6 +3,8 @@ import os
 
 FILE_NAME = "data.json"
 
+
+# Load saved data
 def load_data():
     if not os.path.exists(FILE_NAME):
         return {
@@ -13,7 +15,14 @@ def load_data():
 
     try:
         with open(FILE_NAME, "r") as file:
-            return json.load(file)
+            data = json.load(file)
+
+            # Check that all required sections exist
+            data.setdefault("mood_history", [])
+            data.setdefault("goals", [])
+            data.setdefault("missions", [])
+
+            return data
 
     except (json.JSONDecodeError, OSError):
         print("Could not read saved data.")
@@ -24,6 +33,7 @@ def load_data():
         }
 
 
+# Save data
 def save_data(data):
     try:
         with open(FILE_NAME, "w") as file:
@@ -35,5 +45,8 @@ def save_data(data):
         print("Could not save data.")
 
 
+# Add mood to history
 def add_mood_history(data, mood):
     data["mood_history"].append(mood)
+    save_data(data)
+
