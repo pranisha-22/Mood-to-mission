@@ -1,7 +1,9 @@
-
 import random
 
+
+# Display a motivational message based on mood
 def get_message(mood):
+
     messages = {
         "happy": ["Keep sharing your positive energy!"],
         "sad": ["Small steps can make a difference."],
@@ -11,8 +13,9 @@ def get_message(mood):
     }
 
     if mood in messages:
-        print(random.choice(messages[mood]))
+        message = random.choice(messages[mood])
+        print("\nYour Motivation:")
+        print(message)
+
     else:
         print("You can always try again!")
-
-get_message("happy")
